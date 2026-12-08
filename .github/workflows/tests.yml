@@ -1,0 +1,69 @@
+# Automatinis testavimas (ataskaitos 3.6.3 skyrius): kodo stilius, tipai ir visi scripts/check-*.ts patikrinimai.
+# Paleidžiama kiekvienam push į main, develop ir feature/* šakas bei kiekvienam pull request į develop ir main.
+name: Testai
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Lint, tipai ir patikrinimai
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # check:inventory dirba su tikra MongoDB (tokia pat versija kaip compose.yaml)
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    env:
+      MONGODB_URI: mongodb://localhost:27017/alpinisto-draugas-ci
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Priklausomybių diegimas
+        run: npm ci
+
+      - name: ESLint (PA-3)
+        run: npm run lint
+
+      - name: TypeScript ir svelte-check (PA-1)
+        run: npm run check
+
+      - name: check:auth (UC-1, FR-1, FR-2)
+        run: npm run check:auth
+
+      - name: check:inventory (UC-2, UC-4, FR-11, FR-13, FR-14, FR-29, FR-30)
+        run: npm run check:inventory
+
+      - name: check:photo (UC-3, FR-16, FR-17)
+        run: npm run check:photo
+
+      - name: check:recognition (UC-3, FR-19, FR-21, FR-23)
+        run: npm run check:recognition
+
+      - name: check:fitness (UC-5, FR-32, FR-33)
+        run: npm run check:fitness
+
+      - name: check:trip (UC-6, FR-35 – FR-38)
+        run: npm run check:trip
+
+      - name: check:recommendations (UC-7, FR-39, FR-45)
+        run: npm run check:recommendations
