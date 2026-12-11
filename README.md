@@ -7,6 +7,8 @@ Sveltekit web app made to get recommendations for your hikes also to keep track 
 
 <img width="1683" height="815" alt="image" src="https://github.com/user-attachments/assets/3ca8d560-751f-461b-82c0-47a7c91ebbcb" />
 
+<img width="1319" height="1078" alt="image" src="https://github.com/user-attachments/assets/20576fe8-99b0-4703-87d4-2c069fa93347" />
+<img width="1255" height="1122" alt="image" src="https://github.com/user-attachments/assets/284b65e7-e372-425a-8bee-0c10fcc0b9e0" />
 
 
 ## Run (dev)
